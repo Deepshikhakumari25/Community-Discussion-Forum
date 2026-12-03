@@ -1,0 +1,29 @@
+{
+  "name": "community-discussion-forum",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @forum/api --filter @forum/web dev",
+    "dev:ws": "pnpm --filter @forum/ws dev",
+    "build": "pnpm -r build",
+    "test": "pnpm --filter @forum/api test",
+    "test:e2e": "playwright test",
+    "worker": "pnpm --filter @forum/api worker",
+    "db:generate": "dotenv -e .env -- pnpm --filter @forum/api prisma:generate",
+    "db:status": "dotenv -e .env -- pnpm --filter @forum/api prisma:status",
+    "db:deploy": "dotenv -e .env -- pnpm --filter @forum/api prisma:deploy",
+    "db:migrate": "dotenv -e .env -- pnpm --filter @forum/api prisma:migrate",
+    "db:seed": "dotenv -e .env -- pnpm --filter @forum/api prisma:seed",
+    "search:reconcile": "dotenv -e .env -- pnpm --filter @forum/api search:reconcile",
+    "webhooks:encrypt-secrets": "dotenv -e .env -- pnpm --filter @forum/api webhooks:encrypt-secrets",
+    "admin:bootstrap": "dotenv -e .env -- pnpm --filter @forum/api admin:bootstrap"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "dotenv-cli": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}
